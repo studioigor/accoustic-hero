@@ -1,0 +1,8 @@
+{
+  "title": "Pencil Marks",
+  "bpm": 76,
+  "genre": "Рок-баллада",
+  "track": 3,
+  "model": "google/lyria-4",
+  "key": "Соль мажор"
+}

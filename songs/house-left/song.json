@@ -1,0 +1,8 @@
+{
+  "title": "House Left",
+  "bpm": 134,
+  "genre": "Хард-рок",
+  "track": 11,
+  "model": "google/lyria-4",
+  "key": "Ми минор с блюзовой терцией"
+}

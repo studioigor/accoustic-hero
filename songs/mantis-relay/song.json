@@ -1,0 +1,8 @@
+{
+  "title": "Mantis Relay",
+  "bpm": 155,
+  "genre": "Мелодичный спид-метал",
+  "track": 12,
+  "model": "google/lyria-4",
+  "key": "Ми минор с фригийским оборотом"
+}

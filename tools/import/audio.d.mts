@@ -1,0 +1,10 @@
+export function probe(path: string): { codec: string; sampleRate: number; channels: number; bits: number; duration: number; frames: number };
+export function decodeMono(path: string, sampleRate: number): Float32Array;
+export function peakDb(path: string): number;
+export function mixToWav(inputs: string[], out: string, duration: number, sampleRate: number): void;
+export const HEADROOM_DB: number;
+export function safeGainDb(peak: number): number;
+export function stretchToWav(wav: string, out: string, tempo: number): void;
+export function encodeOgg(wav: string, out: string, opts?: { gainDb?: number; shiftMs?: number; duration?: number; bitrate?: string }): void;
+export function durationOf(path: string): number;
+export function mixPreview(guitarWav: string, synthWav: string, out: string, duration: number): void;

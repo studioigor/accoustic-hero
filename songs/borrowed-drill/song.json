@@ -1,0 +1,8 @@
+{
+  "title": "Borrowed Drill",
+  "bpm": 128,
+  "genre": "Гаражный рок",
+  "track": 6,
+  "model": "google/lyria-4",
+  "key": "Фа-диез минор"
+}

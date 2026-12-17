@@ -1,0 +1,8 @@
+{
+  "title": "Nine Floors Down",
+  "bpm": 104,
+  "genre": "Альтернативный рок",
+  "track": 8,
+  "model": "google/lyria-4",
+  "key": "Соль мажор"
+}

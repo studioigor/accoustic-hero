@@ -1,0 +1,38 @@
+{
+  "name": "acoustic-hero",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Браузерная ритм-игра для настоящей гитары и микрофона.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:itch": "npm run build && node tools/pack-itch.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "import-song": "node tools/import/cli.mjs",
+    "test:browser": "node smoke/browser.mjs",
+    "test:recovery": "node smoke/recovery.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/rubik": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@spotify/basic-pitch": "^1.0.1",
+    "@tensorflow/tfjs": "^3.21.0",
+    "@tensorflow/tfjs-backend-wasm": "^3.21.0",
+    "@tonejs/midi": "^2.0.28",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.65.2",
+    "typescript": "~5.9",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  }
+}

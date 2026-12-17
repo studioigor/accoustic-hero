@@ -1,0 +1,56 @@
+/* При смене аккорда новая аппликатура видна целиком с первого кадра. */
+.cd { position: absolute; z-index: 6; display: grid; gap: 8px; pointer-events: none; }
+.cd.is-empty { opacity: 0; transition: opacity 140ms ease-out; }
+.cd.is-flip .cd-main { animation: cd-change 180ms var(--ease-out); }
+.cd.is-hit { animation: cd-hit 300ms var(--ease-out); }
+.cd.is-bad { animation: ah-shake 280ms ease-out, ah-flash-red 300ms ease-out; }
+@keyframes cd-change { from { transform: scale(.95) translateY(2px); } to { transform: none; } }
+@keyframes cd-hit { 25% { box-shadow: 0 0 26px 2px #ffc93d69, inset 0 0 8px #ffe39b55; } }
+.cd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cd-lbl { font: 700 12px var(--font-ui); letter-spacing: .12em; color: var(--ink-dim); }
+.cd-kind { font: 500 11px var(--font-ui); color: var(--paper); text-align: right; }
+.cd-main { display: flex; align-items: center; gap: 6px; }
+.cd-name {
+  font: italic 800 58px/1.15 var(--font-display); text-align: center;
+  background: linear-gradient(180deg, var(--gold-hi) 10%, var(--gold) 58%, var(--gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 2px #48131a) drop-shadow(0 0 10px #ffae2066);
+}
+.cd .cd-name[data-length="2"] { font-size: 47px; }
+.cd .cd-name[data-length="5"] { font-size: 25px; }
+.cd-box { flex: 1; }
+.cd-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cd-svg .cd-fret { stroke: #b2bbda90; stroke-width: 1.2; }
+.cd-svg .cd-nut { fill: #fff6e6; }
+.cd-svg .cd-str { stroke: #d7eaffca; transition: stroke 150ms; }
+.cd-svg .cd-str.is-on { stroke: var(--gold-hi); }
+.cd-svg .cd-str.is-off { stroke: var(--bad); }
+.cd-svg .cd-base { fill: var(--ink-dim); font: 700 11px var(--font-ui); text-anchor: middle; }
+.cd-svg .cd-mute { fill: var(--ink-dim); font: 700 13px var(--font-ui); text-anchor: middle; }
+.cd-svg .cd-open { fill: none; stroke: var(--string-color, var(--ink)); stroke-width: 2; }
+.cd-svg .cd-open.is-on { stroke: var(--gold-hi); fill: #ffc93d66; }
+.cd-svg .cd-open.is-off { stroke: var(--bad); }
+.cd-svg .cd-dot circle { fill: var(--string-color, var(--gold)); stroke: #fff; stroke-width: 1.2; }
+.cd-svg .cd-dot text { fill: var(--ink-dark); font: 800 11px var(--font-display); text-anchor: middle; }
+.cd-svg .cd-dot { transform-box: fill-box; transform-origin: center; }
+.cd-svg .cd-dot.is-on circle { fill: var(--gold); filter: drop-shadow(0 0 5px #ffae26b5); }
+.cd-svg .cd-dot.is-off circle { fill: #958594; stroke: var(--bad); }
+.cd-svg .cd-dot.is-on { animation: cd-dot-pop 200ms var(--ease-out); }
+@keyframes cd-dot-pop { 42% { transform: scale(1.17); } }
+.cd-next { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--glass-line); }
+.cd-next__name { font: italic 800 22px/1 var(--font-display); color: var(--paper); min-width: 34px; }
+.cd .cd-next__name:not([data-length="1"], [data-length="2"], [data-length="3"]) { font-size: 16px; }
+.cd-next__box { width: 54px; justify-self: end; }
+.cd-next__box.is-in { animation: cd-change 180ms var(--ease-out); }
+.cd-svg.is-small .cd-dot text { display: none; }
+
+@media (max-width: 920px) and (orientation: portrait) {
+  .fn-hud .cd.cd { scale: clamp(.56, min(.16vw, .08vh) / 1px, .84); }
+}
+@media (max-height: 620px) {
+  .cd-next, .cd-kind { display: none; }
+  .fn-hud .cd.cd { scale: clamp(.4, .139vh / 1px, .82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd, .cd *, .cd.is-flip .cd-main, .cd-next__box.is-in { animation: none !important; }
+}

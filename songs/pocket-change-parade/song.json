@@ -1,0 +1,8 @@
+{
+  "title": "Pocket Change Parade",
+  "bpm": 110,
+  "genre": "Фанк-рок",
+  "track": 9,
+  "model": "google/lyria-4",
+  "key": "Ми минор"
+}

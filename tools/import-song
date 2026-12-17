@@ -1,0 +1,4 @@
+#!/bin/sh
+# Импорт песни: tools/import-song songs/<slug>  → chart.json, backing.ogg, guitar.ogg, preview.ogg, import-report.md.
+# tools/import-song --help — подробности.
+exec node "$(cd "$(dirname "$0")" && pwd)/import/cli.mjs" "$@"

@@ -1,0 +1,13 @@
+import type { ChartEvent, ChartNote, Grid, Levels, Params } from './types.mjs';
+export function estimateGrid(events: { t: number; w: number }[], bpm: number): Grid;
+export function gridPosition(t: number, grid: Grid): { onBeat: boolean; beatInBar: number; eighth: number };
+export function eventWeight(ev: { notes: unknown[]; dur: number }): number;
+export function powerChord<T extends { midi: number }>(notes: T[], root?: number | null): T[];
+export function bassNote<T extends { midi: number }>(notes: T[], root?: number | null): T;
+export function pickSpaced(events: { t: number }[], weights: number[], minGap: number, ok?: ((a: any, b: any) => boolean) | null): number[];
+export function buildLevels(hard: (ChartEvent & { root?: number })[], bpm: number, params?: Params): { levels: Levels; grid: Grid };
+export function checkOnlyRemoval(levels: Levels): string[];
+export function maxPerWindow(events: { t: number }[], window?: number): number;
+export function soundingSeconds(events: { t: number; dur: number }[], maxRest?: number): number;
+export function levelStats(levels: Levels): { counts: Record<string, number>; notesPerSec: Record<string, number>; maxPerSec: Record<string, number> };
+export type { ChartNote };

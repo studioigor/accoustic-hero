@@ -1,0 +1,8 @@
+{
+  "title": "The Long Way for Ice",
+  "bpm": 92,
+  "genre": "Южный рок",
+  "track": 4,
+  "model": "google/lyria-4",
+  "key": "Ля мажор, миксолидийский лад"
+}

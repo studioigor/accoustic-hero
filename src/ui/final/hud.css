@@ -1,0 +1,77 @@
+.fn-lane.is-miss { animation: fn-lane-miss 260ms ease-out; }
+@keyframes fn-lane-miss { 0% { transform: translateX(0); filter: none; } 25% { transform: translateX(-4px); filter: saturate(.4) brightness(.9); } 60% { transform: translateX(3px); } 100% { transform: none; filter: none; } }
+.is-kick > .fn-lane, .is-kick > .fn-hud { animation: fn-kick 380ms var(--ease-out); }
+@keyframes fn-kick { 0% { transform: none; } 20% { transform: scale(1.012) translateY(-3px); } 100% { transform: none; } }
+
+/* «+100» летит от ленты к счёту */
+.fn-gains { position: absolute; left: 108px; top: 112px; width: 200px; height: 0; pointer-events: none !important; }
+.fn-gain { position: absolute; left: 0; top: 0; font: italic 800 24px/1 var(--font-display); color: var(--ink); text-shadow: 0 0 10px rgba(255,90,20,.8);
+  animation: fn-gain 850ms var(--ease-out) both; white-space: nowrap; }
+.fn-gain.is-perfect { color: var(--gold-hi); text-shadow: 0 0 12px rgba(255,170,30,.9); }
+@keyframes fn-gain { 0% { opacity: 0; transform: translate(calc(var(--dx) * .3), 26px) scale(.6); } 20% { opacity: 1; transform: translate(calc(var(--dx) * .5 + 10px), 0) scale(1.15); } 100% { opacity: 0; transform: translate(calc(var(--dx) + 40px), -14px) scale(.9); } }
+
+/* заставка песни, «МНОЖИТЕЛЬ x3» */
+.fn-banner { position: absolute; left: 50%; top: 32%; z-index: 7; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.fn-banner b { font: italic 800 64px/1 var(--font-display); color: #fff; text-shadow: 0 0 24px rgba(255,90,20,.9), 0 4px 0 rgba(0,0,0,.3); white-space: nowrap; }
+.fn-banner b.is-mult { font-size: 46px; background: linear-gradient(180deg, var(--cyan-hi), var(--cyan) 50%, var(--cyan-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 16px rgba(70,198,255,.8)); }
+.fn-banner span { font: 700 18px var(--font-display); letter-spacing: .24em; padding: 6px 18px; border-radius: 999px; color: var(--ink-dark); background: var(--ink); }
+.fn-banner span.is-easy { background: #9ff0c4; } .fn-banner span.is-medium { background: var(--gold); } .fn-banner span.is-hard { background: #ff8fa3; }
+.fn-banner.is-show { animation: fn-banner 2200ms var(--ease-out) both; }
+.fn-banner.is-show b { animation: fn-banner-b 2200ms var(--ease-out) both; }
+@keyframes fn-banner { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fn-banner-b { 0% { letter-spacing: .5em; filter: blur(8px); } 18% { letter-spacing: .02em; filter: blur(0); } 100% { letter-spacing: .06em; } }
+
+.fn-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(#030818db,transparent 18%,transparent 46%,#02081744 60%,#05091a66) }
+.ah-screen:not([data-phase='play']) .fn-shade { display:none }
+.ah-screen .st3-fallback { background:linear-gradient(#0512344d,#0409298c),url('/art/acoustic-stage.webp') center/cover }
+.fn-hud { --hud:clamp(.48px,min(.087vw,.14vh),1.6px); font-size:var(--hud) }
+.fn-hud .ah-score { left:2.7vw; top:2.6vh; text-shadow:0 2px 4px #000 }
+.fn-hud .ah-score__label { font:700 clamp(11px,13em,22px)/1 var(--font-ui); letter-spacing:.14em; color:var(--gold-hi); margin-bottom:.35em }
+.fn-hud .ah-score__value { font:italic 800 clamp(22px,38em,72px)/1 var(--font-display); color:white; text-shadow:0 3px 0 #151b37,0 3px 20px #020517 }
+.fn-hud .pl-mult { left:2.7vw; top:11.7vh; font-size:clamp(12px,17em,28px); padding:.2em .65em }
+.fn-hud .ah-progress { width:36vw; top:1.6vh }
+.fn-hud .ah-progress__meta { font:700 clamp(13px,16em,30px)/1.2 var(--font-display); align-items:baseline; gap:1em; margin-bottom:.46em; text-shadow:0 2px 6px #000 }
+.fn-hud .ah-progress__time { font:600 .8em var(--font-ui); color:var(--ink-dim) }
+.fn-hud .ah-progress__track { background:#060a19a6; height:clamp(4px,.65vh,9px); box-shadow:0 1px #baefff55,0 0 0 2px #0007 }
+.fn-hud .ah-progress__knob { width:1.4vh; height:1.4vh; margin:-.7vh }
+.fn-hud .ah-mic { top:2vh; right:12.7vw; transform:scale(tan(atan2(var(--hud),1.4px))); transform-origin:top right }
+.fn-hud .ah-tuner { right:1.8vw; top:.9vh; width:9.4vw; height:8.3vh }
+.fn-hud .ah-tuner__divider { display:none }
+.fn-hud .ah-combo { right:2.5vw; top:11.3vh }
+.fn-hud .ah-combo__text { font-size:clamp(15px,24em,40px); filter:drop-shadow(0 3px 3px #07071b) }
+.fn-hud .ah-combo__x { font-size:1.43em }
+.fn-hud .fn-gains { left:8vw; top:12vh }
+.fn-hud .fn-gain { font-size:clamp(14px,17em,32px) }
+.fn-hud .cd { right:2.3vw; top:24vh; width:218px; padding:14px; border-radius:16px; transform-origin:top right; scale:tan(atan2(var(--hud),1.34px)); background:linear-gradient(145deg,#1a2a4dde,#090e20eb); box-shadow:0 6px 28px #0105148c,inset 0 1px #ffffff33 }
+.cd .cd-box { min-width:74px }
+.cd-name { min-width:86px; max-width:106px; overflow-wrap:anywhere }
+.cd-name[data-length="3"] { font-size:40px }
+.cd-name:not([data-length="1"],[data-length="2"],[data-length="3"]) { font-size:28px }
+.cd-next__name { font-size:20px }
+.fn-lyric { position:absolute; text-align:center; left:50%; top:52%; transform:translate(-50%,-50%); width:52vw; padding:.4em .9em; font:700 clamp(14px,21em,40px)/1.15 var(--font-display); color:#fff8e8; text-shadow:0 2px 2px #000,0 0 10px #000; background:linear-gradient(90deg,transparent,#040919bc 24% 76%,transparent) }
+.fn-lyric:empty { display:none }
+.fn-pause { position:absolute; bottom:1.1vh; right:2vw; font-size:clamp(12px,15em,24px); min-height:26px !important; min-width:26px !important; width:clamp(28px,5.9vh,58px) !important }
+.fn-mode { position:absolute; bottom:2.5vh; left:50%; transform:translateX(-50%); font:600 clamp(10px,12em,20px)/1 var(--font-ui); color:var(--ink-dim); white-space:nowrap; letter-spacing:.04em }
+[data-phase=play] .pl-count { top:39vh; font-size:min(9vw,14vh); text-shadow:0 5px 1px #142045,0 3px 30px #ffd07d9c }
+[data-phase=play] .pl-toast { top:29%; font-size:clamp(22px,min(4vw,5.4vh),68px) }
+.ah-screen .fn-banner { top:19vh; gap:.7vh }
+.ah-screen .fn-banner b { font-size:min(4.5vw,6.1vh); text-shadow:0 2px 16px #000,0 5px #0c0d1f }
+.ah-screen .fn-banner span { font-size:clamp(11px,1.9vh,24px) }
+.ah-screen .fn-banner b.is-mult { font-size:min(3.6vw,4.7vh); text-shadow:none }
+.fn-wipe { pointer-events:none; position:absolute; inset:0; z-index:15; background:linear-gradient(135deg,#4e9cff80,#ffdd9b36); opacity:0 }
+.fn-wipe.is-run { animation:flash .42s ease-out }
+@keyframes flash { from {opacity:.6} to {opacity:0} }
+@media (max-width:680px) and (orientation:portrait), (max-width:559px) {
+  .fn-hud { --hud:clamp(.48px,.12vw,.78px) }
+  .fn-hud .ah-tuner { width:12vw; right:2vw; top:0 }
+  .fn-hud .ah-mic { transform:scale(.32); right:15vw }
+  .fn-hud .ah-progress { width:39vw; top:2vh }
+  .fn-hud .ah-progress__meta { flex-direction:column; gap:1px; align-items:center; font-size:11px }
+  .ah-progress__sep { display:none }
+  .fn-hud .ah-combo { top:8vh }
+  .fn-hud .pl-mult { top:9vh }
+  .fn-hud .cd { top:16vh }
+  .fn-pause { width:clamp(32px,4.8vh,44px) !important; bottom:.5vh }
+  .fn-lyric { top:47vh; width:82vw }
+  .fn-mode { left:66%; font-size:9px; bottom:3vh }
+}

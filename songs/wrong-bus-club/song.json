@@ -1,0 +1,8 @@
+{
+  "title": "Wrong Bus Club",
+  "bpm": 172,
+  "genre": "Поп-панк",
+  "track": 10,
+  "model": "google/lyria-4",
+  "key": "Соль мажор"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Punch the Clock",
+  "bpm": 115,
+  "genre": "Олдскульный рок",
+  "track": 1,
+  "model": "google/lyria-4",
+  "key": "Ми минор"
+}

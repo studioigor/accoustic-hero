@@ -1,0 +1,8 @@
+{
+  "title": "Paper Stars",
+  "bpm": 110,
+  "genre": "Рождественский синти-поп",
+  "track": 2,
+  "model": "google/lyria-4",
+  "key": "Соль мажор"
+}
